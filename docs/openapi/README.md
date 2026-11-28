@@ -25,7 +25,8 @@ end
 
 That produces a `GET /articles/{article_id}/comments` operation with:
 
-- a summary ("Lists the comments on an article") and a description;
+- a summary ("Lists the comments on an article") and a description
+  ("Comments are returned newest first.");
 - a required `article_id` path parameter (`integer`) and an optional, described
   `author` query parameter;
 - a `200` response containing an array of `Comment`, with the `Comment` JSON schema
@@ -36,9 +37,10 @@ That produces a `GET /articles/{article_id}/comments` operation with:
 
 | OpenAPI | Comes from |
 |---|---|
-| Path summary/description | doc comment on the controller class |
-| Operation summary | first line of the method's doc comment |
-| Operation description | the whole doc comment, when it's more than one line |
+| Path summary | first non-blank line of the controller class's doc comment |
+| Path description | remaining lines of the controller class's doc comment, if any |
+| Operation summary | first non-blank line of the method's doc comment |
+| Operation description | remaining lines of the method's doc comment, if any |
 | `operationId`, tags | `Controller_method`, and the controller's name. Repeats get a `_2`, `_3`... suffix |
 | Path parameters | `:name` segments in the route. Optional `?:name` and glob `*:name` segments are [listed as separate paths](descriptions.md#optional-path-segments) |
 | Query parameters | other method arguments. Required unless nilable or defaulted |

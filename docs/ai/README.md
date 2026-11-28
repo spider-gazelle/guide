@@ -24,7 +24,8 @@ spec/               spec_helper.cr requires src/config.cr; AC::SpecHelper.client
 ## Routes
 
 ```crystal
-# Doc comment: first line is the OpenAPI summary; the whole comment is the MCP tool description
+# The first non-blank line is the OpenAPI summary.
+# The remaining lines are the OpenAPI description. MCP uses the full comment.
 @[AC::Route::GET("/:id")]                      # GET POST PUT PATCH DELETE OPTIONS WebSocket
 def show(id : Int64) : Model                   # args are params; the return type is the response schema
 @[AC::Route::POST("/", body: :model, status_code: HTTP::Status::CREATED)]

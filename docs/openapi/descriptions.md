@@ -6,10 +6,12 @@ so this work pays off twice.
 
 ## Summaries and descriptions
 
-Doc comments directly above a route become its summary and description:
+For a route's OpenAPI operation, the **first non-blank line** of its doc comment
+is the summary. The **remaining lines** become the description if they contain
+any text.
 
-- the **first line** is the summary;
-- if there's more than one line, the **whole comment** is also the description.
+Write a short, self-contained summary on one line. A blank comment line can
+separate it from the description, which supports Markdown.
 
 ```crystal
 # Comments left on articles
@@ -24,7 +26,7 @@ class Comments < AC::Base
 
   # Creates a comment
   #
-  # The author is taken from the signed in user. Markdown is supported in the body.
+  # The author is taken from the signed-in user.
   @[AC::Route::POST("/", body: :comment, status_code: HTTP::Status::CREATED)]
   def create(comment : Comment) : Comment
     comment.save!
@@ -32,8 +34,9 @@ class Comments < AC::Base
 end
 ```
 
-The comment above the **controller class** describes the controller's paths. It's
-also used as the [MCP toolbox](../mcp/README.md#how-agents-see-your-api) description.
+OpenAPI splits the **controller class** doc comment the same way for each path's
+summary and description. The full doc comments describe the
+[MCP tool and toolbox](../mcp/README.md#how-agents-see-your-api).
 
 !!! warning "Keep developer notes out of doc comments"
     Everything in the doc comment is published. Put implementation notes in a separate
